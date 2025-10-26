@@ -1,50 +1,213 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>MediAdvisor</title>
-<style>
-body{font-family:Poppins,sans-serif;margin:0;background:#fff5f7;color:#3b0a28;text-align:center}
-header{background:linear-gradient(135deg,#ffb6c1,#ff8da1);color:#fff;padding:20px;border-bottom-left-radius:20px;border-bottom-right-radius:20px}
-textarea,select,input{width:80%;margin:8px 0;padding:10px;border:1px solid #f3a7b8;border-radius:8px;background:#fff0f3}
-button{background:#ff8da1;color:#fff;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:600}
-button:hover{background:#ff6f91}
-.card{background:#fff0f3;margin:10px auto;padding:10px;width:80%;border-radius:10px;border:1px solid #f5b7c5}
-footer{font-size:13px;margin:20px 0;color:#7a3d52}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MediAdvisor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: #fff5f7;
+      color: #3b0a28;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ffb6c1 0%, #ff8da1 100%);
+      color: white;
+      text-align: center;
+      padding: 20px 10px;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      box-shadow: 0 4px 12px rgba(255, 182, 193, 0.4);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 26px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(255, 182, 193, 0.3);
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: 600;
+      color: #a72f4d;
+    }
+
+    textarea, select, input[type=text] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #f3a7b8;
+      border-radius: 8px;
+      font-size: 15px;
+      background: #fff0f3;
+      color: #3b0a28;
+      outline: none;
+    }
+
+    textarea:focus, select:focus, input:focus {
+      border-color: #ff8da1;
+      box-shadow: 0 0 5px rgba(255, 141, 161, 0.4);
+    }
+
+    button {
+      margin-top: 16px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #ff8da1;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #ff6f91;
+    }
+
+    .results {
+      margin-top: 20px;
+    }
+
+    .card {
+      padding: 15px;
+      background: #fff0f3;
+      border-radius: 10px;
+      border: 1px solid #f5b7c5;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 10px rgba(255, 182, 193, 0.2);
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .meta {
+      font-size: 13px;
+      color: #7a3d52;
+    }
+
+    .pill {
+      background: #ffe0e6;
+      color: #a72f4d;
+      display: inline-block;
+      padding: 5px 8px;
+      border-radius: 50px;
+      font-size: 13px;
+      margin-right: 6px;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 13px;
+      color: #7a3d52;
+    }
+  </style>
 </head>
 <body>
-<header><h1>MediAdvisor</h1><p>Suggests medicines based on entered symptoms</p></header>
+  <header>
+    <h1>MediAdvisor</h1>
+    <p style="font-size:14px;margin-top:6px;">Suggests medicines based on entered symptoms</p>
+  </header>
 
-<textarea id="symptoms" rows="3" placeholder="e.g. fever, headache, nausea"></textarea><br>
-<select id="therapy">
-  <option value="any">All</option>
-  <option value="allopathic">Allopathic</option>
-  <option value="homeopathic">Homeopathic</option>
-</select><br>
-<button id="btn">Suggest</button>
-<div id="results"></div>
-<footer>© 2025 MediAdvisor</footer>
+  <div class="container">
+    <label for="symptoms">Enter Symptoms (comma-separated)</label>
+    <textarea id="symptoms" rows="4" placeholder="e.g. fever, headache, nausea"></textarea>
 
-<script>
-const data=[
- {name:"Paracetamol",symptom:"fever",therapy_type:"allopathic",dosage:"500mg",description:"Reduces fever and pain"},
- {name:"Ibuprofen",symptom:"headache",therapy_type:"allopathic",dosage:"200mg",description:"Pain reliever"},
- {name:"Aconite",symptom:"cold",therapy_type:"homeopathic",dosage:"2 drops",description:"Relieves cold"},
- {name:"Ginger Tea",symptom:"nausea",therapy_type:"any",dosage:"1 cup",description:"Soothes nausea"}
-];
-document.getElementById("btn").onclick=()=>{
- let s=document.getElementById("symptoms").value.toLowerCase();
- let t=document.getElementById("therapy").value;
- let r=data.filter(x=>
-   s.includes(x.symptom)&&
-   (t==="any"||x.therapy_type===t)
- );
- let html=r.length?r.map(x=>`<div class='card'><b>${x.name}</b><br>${x.description}<br><i>${x.dosage}</i></div>`).join("")
- :"<p>No medicines found</p>";
- document.getElementById("results").innerHTML=html;
-};
-</script>
+    <label for="therapy">Select Therapy Type</label>
+    <select id="therapy">
+      <option value="any">All (Any)</option>
+      <option value="allopathic">Allopathic</option>
+      <option value="homeopathic">Homeopathic</option>
+      <option value="conventional">Conventional</option>
+    </select>
+
+    <label for="max">Max Results</label>
+    <input type="text" id="max" value="10">
+
+    <button id="suggest">Suggest Medicines</button>
+    <span id="status" class="meta"></span>
+
+    <div id="results" class="results"></div>
+  </div>
+
+  <footer>© 2025 MediAdvisor | Designed By Abeerah</footer>
+
+  <script>
+    const btn = document.getElementById('suggest');
+    const resultsEl = document.getElementById('results');
+    const statusEl = document.getElementById('status');
+
+    function escapeHtml(s) {
+      if (!s) return '';
+      return s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    }
+
+    function renderResults(list) {
+      resultsEl.innerHTML = '';
+      if (!list || list.length === 0) {
+        resultsEl.innerHTML = '<div class="meta">No suggestions found for these symptoms.</div>';
+        return;
+      }
+      list.forEach(item => {
+        const d = document.createElement('div');
+        d.className = 'card';
+        d.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div>
+              <div style="font-weight:700;font-size:16px;">${escapeHtml(item.name)}</div>
+              <div class="meta">${escapeHtml(item.therapy_type)} • ID ${item.id}</div>
+            </div>
+            <div><span class="pill">${escapeHtml(item.dosage || 'Dosage N/A')}</span></div>
+          </div>
+          <div style="margin-top:8px;">${escapeHtml(item.description || 'No description')}</div>
+          <div class="meta" style="margin-top:8px;">Precautions: ${escapeHtml(item.precautions || 'None')}</div>
+        `;
+        resultsEl.appendChild(d);
+      });
+    }
+
+    btn.addEventListener('click', async () => {
+      const symptoms = document.getElementById('symptoms').value.trim();
+      if (!symptoms) {
+        alert('Please enter some symptoms first!');
+        return;
+      }
+      statusEl.textContent = 'Searching...';
+      resultsEl.innerHTML = '';
+
+      try {
+        const res = await fetch(`get_medicines.php?symptom=${encodeURIComponent(symptoms)}`);
+        const data = await res.json();
+
+        if (data.found) {
+          statusEl.textContent = `${data.data.length} result(s) found`;
+          renderResults(data.data);
+        } else {
+          statusEl.textContent = 'No matching medicines found.';
+          resultsEl.innerHTML = '<div class="meta">No suggestions found for these symptoms.</div>';
+        }
+      } catch (e) {
+        console.error(e);
+        statusEl.textContent = 'Error connecting to server.';
+      }
+    });
+  </script>
 </body>
 </html>
